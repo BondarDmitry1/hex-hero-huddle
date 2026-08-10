@@ -969,7 +969,6 @@ export const BattleArena = () => {
       </div>
     </div>
   );
-  );
 };
 
 interface UnitMiniCardProps {
