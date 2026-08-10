@@ -24,18 +24,18 @@ export const HeroDetail = ({ hero, onClose }: HeroDetailProps) => {
   const rangeLabel = hero.attackRange === 'melee' ? 'Ближний бой' : 'Дальний бой';
 
   return (
-    <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
-      <div className="fantasy-border bg-card max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
+    <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 animate-fade-in">
+      <div className="fantasy-border bg-card max-w-2xl w-full max-h-[92dvh] overflow-y-auto animate-scale-in">
         {/* Header */}
-        <div className="relative h-32 bg-gradient-to-b from-secondary to-card flex items-center justify-center">
-          <span className="text-7xl">{hero.avatar}</span>
+        <div className="relative h-24 sm:h-32 bg-gradient-to-b from-secondary to-card flex items-center justify-center">
+          <span className="text-5xl sm:text-7xl">{hero.avatar}</span>
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+            className="absolute top-2 right-2 sm:top-4 sm:right-4 p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="absolute bottom-4 left-4 flex gap-2">
+          <div className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 flex gap-2 flex-wrap">
             <span className={cn('role-badge', roleClass)}>{roleLabel}</span>
             <span className="role-badge bg-muted text-foreground border-border">
               {hero.attackRange === 'melee' ? '⚔️' : '🎯'} {rangeLabel}
@@ -44,16 +44,16 @@ export const HeroDetail = ({ hero, onClose }: HeroDetailProps) => {
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {/* Name and title */}
           <div className="mb-6">
-            <h2 className="text-3xl font-display font-bold text-primary">{hero.name}</h2>
-            <p className="text-lg text-muted-foreground">{hero.title}</p>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-primary">{hero.name}</h2>
+            <p className="text-base sm:text-lg text-muted-foreground">{hero.title}</p>
             <p className="mt-2 text-sm text-foreground/80">{hero.description}</p>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4 mb-4 sm:mb-6">
             <StatBox icon={<Heart className="w-5 h-5 text-health" />} label="Здоровье" value={hero.health} />
             <StatBox 
               icon={hero.attackType === 'physical' 
