@@ -32,7 +32,7 @@ export const HeroCard = ({ hero, onClick, selected, disabled, compact }: HeroCar
       <div
         onClick={disabled ? undefined : onClick}
         className={cn(
-          'hero-card p-2 flex items-center gap-2 cursor-pointer',
+          'hero-card p-2 flex items-center gap-2 cursor-pointer flex-shrink-0 w-40 md:w-auto',
           selected && 'ring-2 ring-primary',
           disabled && 'opacity-50 cursor-not-allowed'
         )}

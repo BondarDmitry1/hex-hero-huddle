@@ -139,7 +139,7 @@ export const SkillPanel = ({
     
     return (
       <TooltipProvider delayDuration={200}>
-        <div className="flex items-center gap-3 py-3 px-4">
+        <div className="flex items-center gap-2 sm:gap-3 py-2 px-2 sm:py-3 sm:px-4 overflow-x-auto">
           {/* Hero avatar & name */}
           <Tooltip>
             <TooltipTrigger asChild>

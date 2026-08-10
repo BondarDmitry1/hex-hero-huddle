@@ -18,10 +18,10 @@ export const HeroesGallery = () => {
   });
 
   return (
-    <div className="min-h-screen bg-background p-6">
+    <div className="min-h-screen bg-background p-3 sm:p-6">
       {/* Header */}
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-4 mb-6">
+        <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
           <button
             onClick={() => setPhase('menu')}
             className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
@@ -29,15 +29,15 @@ export const HeroesGallery = () => {
             <ArrowLeft className="w-6 h-6" />
           </button>
           <div>
-            <h1 className="text-3xl font-display font-bold text-primary">Герои</h1>
-            <p className="text-muted-foreground">Коллекция доступных героев ({heroes.length})</p>
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-primary">Герои</h1>
+            <p className="text-xs sm:text-base text-muted-foreground">Коллекция доступных героев ({heroes.length})</p>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-4 mb-6">
+        <div className="flex flex-wrap gap-2 sm:gap-4 mb-4 sm:mb-6">
           {/* Role filter */}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 items-center">
             <span className="text-sm text-muted-foreground self-center mr-2">Роль:</span>
             {(['all', 'tank', 'attack', 'support'] as const).map((role) => {
               const label = {
@@ -64,7 +64,7 @@ export const HeroesGallery = () => {
           </div>
 
           {/* Range filter */}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 items-center">
             <span className="text-sm text-muted-foreground self-center mr-2">Дальность:</span>
             {(['all', 'melee', 'ranged'] as const).map((range) => {
               const label = {
@@ -91,7 +91,7 @@ export const HeroesGallery = () => {
         </div>
 
         {/* Heroes grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4">
           {filteredHeroes.map((hero) => (
             <HeroCard
               key={hero.id}
