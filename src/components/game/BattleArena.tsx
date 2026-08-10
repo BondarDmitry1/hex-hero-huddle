@@ -4,6 +4,7 @@ import { HexGrid, generateObstacles, getMovementRange, DamagePopup, AttackAnimat
 import { SkillPanel } from './SkillPanel';
 import { cn } from '@/lib/utils';
 import { ArrowLeft } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { calculateDamage } from '@/data/heroes';
 import { hasObstacleBetween } from '@/lib/hex-combat';
 
@@ -807,52 +808,88 @@ export const BattleArena = () => {
   }
 
   return (
-    <div className="h-screen bg-background flex flex-col overflow-hidden">
+    <div className="h-[100dvh] bg-background flex flex-col overflow-hidden">
       {/* Header with turn order */}
-      <div className="flex-shrink-0 bg-card border-b border-border px-4 py-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <div className="flex-shrink-0 bg-card border-b border-border px-2 py-1.5 sm:px-4 sm:py-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <button
               onClick={() => setPhase('menu')}
               className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <h1 className="text-lg font-display font-bold text-primary">Арена Битвы</h1>
+            <h1 className="hidden sm:block text-lg font-display font-bold text-primary">Арена Битвы</h1>
           </div>
 
           {/* Turn order bar */}
-          <div className="flex-1 flex justify-center mx-4">
-            <div className="flex gap-1 overflow-hidden">
+          <div className="flex-1 flex justify-center min-w-0 mx-1 sm:mx-4">
+            <div className="flex gap-1 overflow-x-auto max-w-full">
               {turnOrder.filter(u => !u.isDead).map((unit, index) => (
                 <div
                   key={`${unit.id}-${index}`}
                   className={cn(
-                    'flex-shrink-0 w-9 h-9 rounded flex items-center justify-center border-2 transition-all',
+                    'flex-shrink-0 w-7 h-7 sm:w-9 sm:h-9 rounded flex items-center justify-center border-2 transition-all',
                     turnOrder.indexOf(unit) === currentUnitIndex && 'ring-2 ring-primary scale-110',
                     unit.owner === 'player' 
                       ? 'bg-health/10 border-health/50' 
                       : 'bg-destructive/10 border-destructive/50'
                   )}
                 >
-                  <span className="text-base">{unit.avatar}</span>
+                  <span className="text-sm sm:text-base">{unit.avatar}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
             {currentUnit && (
               <div className={cn(
-                'flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm',
+                'flex items-center gap-2 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg text-sm',
                 currentUnit.owner === 'player' 
                   ? 'bg-health/20 text-health' 
                   : 'bg-destructive/20 text-destructive'
               )}>
-                <span className="text-lg">{currentUnit.avatar}</span>
-                <span className="font-display">{currentUnit.name}</span>
+                <span className="text-base sm:text-lg">{currentUnit.avatar}</span>
+                <span className="hidden sm:inline font-display">{currentUnit.name}</span>
               </div>
             )}
+
+            {/* Mobile drawers: battle log & hero info */}
+            <div className="flex lg:hidden items-center gap-1">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <button className="p-2 rounded-lg bg-muted text-base leading-none" aria-label="Журнал боя">📜</button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-[80vw] max-w-xs overflow-y-auto">
+                  <h3 className="font-display text-sm text-primary mb-3">📜 Журнал боя</h3>
+                  <div className="space-y-1">
+                    {battleLog.slice(-30).map((log, i) => (
+                      <p key={i} className="text-xs text-muted-foreground/80 border-b border-border/30 pb-1">{log}</p>
+                    ))}
+                    {battleLog.length === 0 && (
+                      <p className="text-xs text-muted-foreground/50 italic">Бой начинается...</p>
+                    )}
+                  </div>
+                </SheetContent>
+              </Sheet>
+
+              <Sheet>
+                <SheetTrigger asChild>
+                  <button className="p-2 rounded-lg bg-muted text-base leading-none" aria-label="Информация о герое">ℹ️</button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[88vw] max-w-sm overflow-y-auto p-3">
+                  {hoveredUnit ? (
+                    <SkillPanel unit={hoveredUnit} onUseSkill={() => {}} skillMode={null} isViewOnly allUnits={allUnits} />
+                  ) : (
+                    <div className="text-center text-muted-foreground text-sm py-8">
+                      <p>Коснитесь героя на поле</p>
+                      <p className="text-xs mt-1">чтобы увидеть его характеристики</p>
+                    </div>
+                  )}
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
       </div>
@@ -860,7 +897,7 @@ export const BattleArena = () => {
       {/* Battle area */}
       <div className="flex-1 flex overflow-hidden min-h-0">
         {/* Left sidebar - Battle log */}
-        <div className="w-48 flex-shrink-0 bg-secondary/20 border-r border-border p-2 overflow-y-auto">
+        <div className="hidden lg:block w-48 flex-shrink-0 bg-secondary/20 border-r border-border p-2 overflow-y-auto">
           <h3 className="font-display text-xs text-muted-foreground mb-2">📜 Журнал боя</h3>
           <div className="space-y-1">
             {battleLog.slice(-15).map((log, i) => (
@@ -874,26 +911,28 @@ export const BattleArena = () => {
 
         {/* Center - Hex grid + skill panel */}
         <div className="flex-1 flex flex-col min-w-0">
-          <div className="flex-1 flex items-center justify-center p-2 min-h-0">
-            <HexGrid
-              width={GRID_WIDTH}
-              height={GRID_HEIGHT}
-              obstacles={obstacles}
-              units={allUnits}
-              selectedUnit={selectedUnit}
-              currentUnit={currentUnit}
-              onHexClick={handleHexClick}
-              onHexHover={handleHexHover}
-              movementRange={movementRange}
-              skillRange={skillRange}
-              skillMode={skillMode}
-              hoveredEnemy={hoveredUnit}
-              damagePopups={damagePopups}
-              attackAnimations={attackAnimations}
-              meleeShakeUnits={meleeShakeUnits}
-              isRangedBlocked={isRangedBlocked}
-              reactionPopups={reactionPopups}
-            />
+          <div className="flex-1 min-h-0 overflow-auto p-1 sm:p-2">
+            <div className="min-w-[620px] lg:min-w-0 w-full h-full flex items-center justify-center">
+              <HexGrid
+                width={GRID_WIDTH}
+                height={GRID_HEIGHT}
+                obstacles={obstacles}
+                units={allUnits}
+                selectedUnit={selectedUnit}
+                currentUnit={currentUnit}
+                onHexClick={handleHexClick}
+                onHexHover={handleHexHover}
+                movementRange={movementRange}
+                skillRange={skillRange}
+                skillMode={skillMode}
+                hoveredEnemy={hoveredUnit}
+                damagePopups={damagePopups}
+                attackAnimations={attackAnimations}
+                meleeShakeUnits={meleeShakeUnits}
+                isRangedBlocked={isRangedBlocked}
+                reactionPopups={reactionPopups}
+              />
+            </div>
           </div>
           
           {/* Bottom - Active hero skills */}
@@ -917,7 +956,7 @@ export const BattleArena = () => {
         </div>
 
         {/* Right sidebar - Hovered unit info */}
-        <div className="w-60 flex-shrink-0 bg-secondary/20 border-l border-border p-2 overflow-y-auto">
+        <div className="hidden lg:block w-60 flex-shrink-0 bg-secondary/20 border-l border-border p-2 overflow-y-auto">
           {hoveredUnit ? (
             <SkillPanel unit={hoveredUnit} onUseSkill={() => {}} skillMode={null} isViewOnly allUnits={allUnits} />
           ) : (
@@ -929,6 +968,7 @@ export const BattleArena = () => {
         </div>
       </div>
     </div>
+  );
   );
 };
 
