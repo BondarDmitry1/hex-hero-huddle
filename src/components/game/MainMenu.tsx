@@ -18,19 +18,19 @@ export const MainMenu = () => {
         backgroundSize: '60px 60px'
       }} />
       
-      <div className="relative z-10 text-center animate-fade-in">
+      <div className="relative z-10 text-center animate-fade-in px-6 w-full max-w-sm">
         {/* Logo/Title */}
-        <div className="mb-12">
-          <h1 className="text-6xl font-display font-bold text-primary text-shadow-glow mb-4">
+        <div className="mb-8 sm:mb-12">
+          <h1 className="text-4xl sm:text-6xl font-display font-bold text-primary text-shadow-glow mb-4">
             Герои Битвы
           </h1>
-          <p className="text-xl text-muted-foreground font-body">
+          <p className="text-base sm:text-xl text-muted-foreground font-body">
             Тактическая пошаговая стратегия
           </p>
           <div className="mt-4 flex justify-center gap-2">
-            <span className="text-4xl animate-float" style={{ animationDelay: '0s' }}>⚔️</span>
-            <span className="text-4xl animate-float" style={{ animationDelay: '0.2s' }}>🛡️</span>
-            <span className="text-4xl animate-float" style={{ animationDelay: '0.4s' }}>✨</span>
+            <span className="text-3xl sm:text-4xl animate-float" style={{ animationDelay: '0s' }}>⚔️</span>
+            <span className="text-3xl sm:text-4xl animate-float" style={{ animationDelay: '0.2s' }}>🛡️</span>
+            <span className="text-3xl sm:text-4xl animate-float" style={{ animationDelay: '0.4s' }}>✨</span>
           </div>
         </div>
 
@@ -38,7 +38,7 @@ export const MainMenu = () => {
         <div className="flex flex-col gap-4">
           <button
             onClick={handleBattle}
-            className="fantasy-button flex items-center justify-center gap-3 min-w-[240px] text-lg"
+            className="fantasy-button flex items-center justify-center gap-3 w-full sm:min-w-[240px] text-lg"
           >
             <Swords className="w-6 h-6" />
             В Бой
@@ -46,7 +46,7 @@ export const MainMenu = () => {
           
           <button
             onClick={() => setPhase('heroes')}
-            className="fantasy-button flex items-center justify-center gap-3 min-w-[240px] text-lg"
+            className="fantasy-button flex items-center justify-center gap-3 w-full sm:min-w-[240px] text-lg"
           >
             <Users className="w-6 h-6" />
             Герои
@@ -54,7 +54,7 @@ export const MainMenu = () => {
         </div>
 
         {/* Version info */}
-        <p className="mt-12 text-sm text-muted-foreground/50">
+        <p className="mt-8 sm:mt-12 text-sm text-muted-foreground/50">
           Версия 0.1 • Демо
         </p>
       </div>
